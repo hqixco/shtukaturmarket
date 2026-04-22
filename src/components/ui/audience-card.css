@@ -1,0 +1,52 @@
+.audience-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 112px;
+  padding: 22px 24px;
+  border: 1px solid #ececec;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.audience-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  color: #ff6a00;
+}
+
+.audience-card__icon svg {
+  width: 44px;
+  height: 44px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.audience-card__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.audience-card__title {
+  margin: 0;
+  color: #2a2a2a;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.audience-card__description {
+  margin: 6px 0 0;
+  color: #8a8a8a;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 400;
+}

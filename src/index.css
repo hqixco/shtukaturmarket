@@ -1,0 +1,62 @@
+:root {
+  font-family: 'TikTok Sans', Bahnschrift, 'Segoe UI Variable', 'Trebuchet MS', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #4f4336;
+  background:
+    radial-gradient(circle at top, rgba(241, 160, 54, 0.18), transparent 30%),
+    linear-gradient(180deg, #f4eee3 0%, #faf6f0 45%, #f0e7d8 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --panel: rgba(255, 251, 245, 0.88);
+  --line: rgba(130, 98, 62, 0.16);
+  --line-strong: rgba(130, 98, 62, 0.4);
+  --ink-strong: #2f2418;
+  --ink-muted: #6f5b44;
+  --accent-strong: #b65712;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+#root {
+  width: 100%;
+  margin: 0 auto;
+}

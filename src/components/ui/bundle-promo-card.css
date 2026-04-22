@@ -1,0 +1,123 @@
+.bundle-promo-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  min-height: 250px;
+  padding: 18px 22px;
+  overflow: hidden;
+  border: 1px solid #ece6de;
+  border-radius: 22px;
+  background: #ffffff;
+}
+
+.bundle-promo-card__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-right: 10px;
+}
+
+.bundle-promo-card__title {
+  margin: 0;
+  color: #2a2a2a;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bundle-promo-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bundle-promo-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #6a6a6a;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.bundle-promo-card__item-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  flex: 0 0 auto;
+  color: #ff7c2c;
+}
+
+.bundle-promo-card__item-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bundle-promo-card__button {
+  height: 40px;
+  min-width: 180px;
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0 22px;
+  border: 1.5px solid #ff9d61;
+  border-radius: 12px;
+  background: #fffaf6;
+  color: #ff7c2c;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bundle-promo-card__visual {
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.bundle-promo-card__product {
+  position: relative;
+  width: 62%;
+  max-width: 62%;
+  max-height: 180px;
+  object-fit: contain;
+  object-position: left bottom;
+  z-index: 1;
+}
+
+.bundle-promo-card__person {
+  position: absolute;
+  right: -34px;
+  bottom: -10px;
+  max-width: 72%;
+  max-height: 252px;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 1200px) {
+  .bundle-promo-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bundle-promo-card__content {
+    padding-right: 0;
+  }
+
+  .bundle-promo-card__visual {
+    min-height: 210px;
+  }
+}
