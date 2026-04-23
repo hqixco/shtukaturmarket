@@ -2,8 +2,9 @@ import type { CartItem } from '../../types/cart'
 
 type CheckoutSummarySidebarProps = {
   items: CartItem[]
-  onBackToCart: () => void
-  onSubmit: () => void
+  onBackToCart?: () => void
+  onSubmit?: () => void
+  variant?: 'checkout' | 'success'
 }
 
 function formatPrice(value: number) {
@@ -14,6 +15,7 @@ export function CheckoutSummarySidebar({
   items,
   onBackToCart,
   onSubmit,
+  variant = 'checkout',
 }: CheckoutSummarySidebarProps) {
   const itemsCount = items.reduce((sum, item) => sum + item.quantity, 0)
   const productsPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
@@ -65,16 +67,27 @@ export function CheckoutSummarySidebar({
         <strong>{formatPrice(totalPrice)}</strong>
       </div>
 
-      <button type="button" className="checkout-summary__primary" onClick={onSubmit}>
-        Подтвердить заказ
-      </button>
-      <button type="button" className="checkout-summary__secondary" onClick={onBackToCart}>
-        Вернуться в корзину
-      </button>
+      {variant === 'checkout' ? (
+        <>
+          <button type="button" className="checkout-summary__primary" onClick={onSubmit}>
+            Подтвердить заказ
+          </button>
+          <button type="button" className="checkout-summary__secondary" onClick={onBackToCart}>
+            Вернуться в корзину
+          </button>
 
-      <p className="checkout-summary__note">
-        После подтверждения менеджер свяжется с вами, уточнит наличие и согласует доставку.
-      </p>
+          <p className="checkout-summary__note">
+            После подтверждения менеджер свяжется с вами, уточнит наличие и согласует доставку.
+          </p>
+        </>
+      ) : (
+        <div className="checkout-summary__secure">
+          <span aria-hidden="true">
+            <img src="/check-circle (1).svg" alt="" />
+          </span>
+          <p>Все данные передаются по защищённому соединению и не передаются третьим лицам.</p>
+        </div>
+      )}
     </aside>
   )
 }

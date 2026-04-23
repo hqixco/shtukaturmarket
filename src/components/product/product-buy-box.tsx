@@ -92,7 +92,9 @@ export function ProductBuyBox({
         >
           Купить в 1 клик
         </button>
-        {isOneClickOpen ? <OneClickMiniCard /> : null}
+        {isOneClickOpen ? (
+          <OneClickMiniCard onClose={() => setIsOneClickOpen(false)} />
+        ) : null}
       </div>
 
       <div className="product-buy__service">

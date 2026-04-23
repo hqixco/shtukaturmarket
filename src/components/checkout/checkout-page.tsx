@@ -12,6 +12,7 @@ import './checkout-page.css'
 type CheckoutPageProps = {
   items: CartItem[]
   onBackToCart: () => void
+  onSubmitSuccess: (formState: CheckoutFormState) => void
 }
 
 const initialFormState: CheckoutFormState = {
@@ -32,11 +33,12 @@ const initialFormState: CheckoutFormState = {
   acceptPrivacy: false,
 }
 
-export function CheckoutPage({ items, onBackToCart }: CheckoutPageProps) {
+export function CheckoutPage({ items, onBackToCart, onSubmitSuccess }: CheckoutPageProps) {
   const [formState, setFormState] = useState<CheckoutFormState>(initialFormState)
 
   const handleSubmit = () => {
     console.info('Checkout submit mock', formState)
+    onSubmitSuccess(formState)
   }
 
   return (

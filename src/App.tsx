@@ -13,7 +13,9 @@ import { FloatingCartSummary } from './components/catalog/floating-cart-summary'
 import type { CartWidgetItem } from './components/catalog/floating-cart-summary'
 import { CartPage } from './components/cart/cart-page'
 import { CheckoutPage } from './components/checkout/checkout-page'
+import { CheckoutSuccessPage } from './components/checkout/checkout-success-page'
 import { CatalogPage } from './components/pages/catalog-page'
+import { ProductModal } from './components/product/product-modal'
 import { AudienceSection } from './components/sections/audience-section'
 import { BenefitsSection } from './components/sections/benefits-section'
 import { BottomCtaSection } from './components/sections/bottom-cta-section'
@@ -24,30 +26,119 @@ import { ProductsSection } from './components/sections/products-section'
 import { WhyUsSection } from './components/sections/why-us-section'
 import { getProductImage } from './components/ui/product-card'
 import type { CartItem, UpsellItem } from './types/cart'
-import type { ProductItem } from './types/storefront'
+import type { CheckoutFormState, CheckoutSuccessData } from './types/checkout'
+import type { ProductModalData } from './types/product'
+import type { CategoryItem, ProductItem } from './types/storefront'
+
+function getCheckoutPaymentLabel(paymentType: CheckoutFormState['paymentType']) {
+  if (paymentType === 'cash') {
+    return 'Наличными или картой при получении'
+  }
+
+  if (paymentType === 'invoice') {
+    return 'Безналичный расчёт'
+  }
+
+  return 'Картой онлайн'
+}
+
+function getCatalogQueryByHomeCategory(category: CategoryItem) {
+  const queryMap: Record<string, string> = {
+    stations: 'Штукатурные станции',
+    rules: 'Правила',
+    spatulas: 'Шпатели',
+    mixers: 'Миксеры',
+    levels: 'Уровни',
+    consumables: 'Расходники',
+  }
+
+  return queryMap[category.id] ?? category.title
+}
+
+function buildHomeProductModalData(
+  product: ProductItem,
+  isFavourite: boolean,
+): ProductModalData {
+  const image = getProductImage(product)
+  const bundleItems = [
+    {
+      id: String(product.id),
+      title: product.name,
+      image,
+      price: product.price,
+      inStock: product.inStock,
+    },
+  ]
+
+  return {
+    id: String(product.id),
+    article: `SM-H-${String(product.id).padStart(5, '0')}`,
+    badge: product.badge ?? 'Хит',
+    title: product.name,
+    subtitle: product.visualLabel,
+    price: product.price,
+    priceUnit: 'за штуку',
+    rating: 4.8,
+    reviewCount: 24 + product.id,
+    boughtRecentlyText: 'Купили 18 раз за неделю',
+    isFavourite,
+    inStock: product.inStock,
+    gallery: [image, image, image],
+    description: [
+      'Профильный инструмент для штукатурных работ, ежедневной работы мастеров и комплектации бригад.',
+      'Подходит для задач на объекте и хорошо сочетается с расходниками и инструментами из каталога.',
+    ],
+    specs: [
+      { label: 'Артикул', value: `SM-H-${String(product.id).padStart(5, '0')}` },
+      { label: 'Категория', value: product.category },
+      { label: 'Состояние', value: product.availability },
+      { label: 'Гарантия', value: '12 месяцев' },
+    ],
+    deliveryItems: [
+      { title: 'Доставка по Москве и МО', subtitle: 'Привезём в течение 1-2 дней' },
+      { title: 'Самовывоз', subtitle: 'Можно забрать со склада после подтверждения' },
+      { title: 'Оплата', subtitle: 'Наличные, карта или безнал для компаний' },
+      { title: 'Гарантия', subtitle: 'Проверяем комплектность перед отгрузкой' },
+    ],
+    bundleItems,
+    bundleTotal: product.price,
+    bundleOldPrice: product.oldPrice,
+  }
+}
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [cart, setCart] = useState<Record<number, number>>({})
   const [homeCart, setHomeCart] = useState<Record<number, number>>({})
   const [favorites, setFavorites] = useState<number[]>([1, 4, 7])
-  const [currentView, setCurrentView] = useState<'home' | 'catalog' | 'cart' | 'checkout'>(
+  const [selectedHomeProduct, setSelectedHomeProduct] = useState<ProductItem | null>(null)
+  const [currentView, setCurrentView] = useState<
+    'home' | 'catalog' | 'cart' | 'checkout' | 'checkout-success'
+  >(
     window.location.hash.startsWith('#catalog')
       ? 'catalog'
+      : window.location.hash.startsWith('#checkout-success')
+        ? 'checkout-success'
       : window.location.hash.startsWith('#checkout')
         ? 'checkout'
       : window.location.hash.startsWith('#cart')
         ? 'cart'
         : 'home',
   )
+  const [checkoutSuccessData, setCheckoutSuccessData] = useState<CheckoutSuccessData | null>(
+    null,
+  )
   const [navCategory, setNavCategory] = useState('')
-
-  const query = searchQuery.trim().toLowerCase()
 
   useEffect(() => {
     const syncViewWithHash = () => {
       if (window.location.hash.startsWith('#catalog')) {
         setCurrentView('catalog')
+        return
+      }
+
+      if (window.location.hash.startsWith('#checkout-success')) {
+        setCurrentView('checkout-success')
         return
       }
 
@@ -69,19 +160,6 @@ function App() {
 
     return () => window.removeEventListener('hashchange', syncViewWithHash)
   }, [])
-
-  const filteredProducts = useMemo(
-    () =>
-      !query
-        ? storefrontData.popularProducts
-        : storefrontData.popularProducts.filter((product) => {
-            return [product.name, product.category, product.visualLabel]
-              .join(' ')
-              .toLowerCase()
-              .includes(query)
-          }),
-    [query],
-  )
 
   const catalogCartItems = useMemo<CartWidgetItem[]>(
     () =>
@@ -160,6 +238,26 @@ function App() {
       ),
     [cartWidgetItems],
   )
+
+  const cartPageTotals = useMemo(
+    () =>
+      cartPageItems.reduce(
+        (acc, item) => {
+          acc.items += item.quantity
+          acc.price += item.quantity * item.price
+          return acc
+        },
+        { items: 0, price: 0 },
+      ),
+    [cartPageItems],
+  )
+
+  const selectedHomeProductData = selectedHomeProduct
+    ? buildHomeProductModalData(
+        selectedHomeProduct,
+        favorites.includes(selectedHomeProduct.id),
+      )
+    : null
 
   const handleAddToCart = (productId: number) => {
     setCart((current) => ({
@@ -275,6 +373,15 @@ function App() {
     window.location.hash = '#catalog'
   }
 
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value)
+    setNavCategory('')
+
+    if (value.trim() && currentView !== 'catalog') {
+      window.location.hash = '#catalog'
+    }
+  }
+
   const handleSelectCategory = (item: string) => {
     setNavCategory(item)
 
@@ -286,6 +393,33 @@ function App() {
     setSearchQuery(item === promoItem ? 'акц' : item)
   }
 
+  const handleSelectHomeCategory = (category: CategoryItem) => {
+    setNavCategory('')
+    setSearchQuery(getCatalogQueryByHomeCategory(category))
+    window.location.hash = '#catalog'
+  }
+
+  const handleAddHomeModalProductToCart = (productId: string, quantity: number) => {
+    const numericId = Number(productId)
+
+    if (Number.isNaN(numericId)) {
+      return
+    }
+
+    Array.from({ length: quantity }).forEach(() => handleAddHomeProductToCart(numericId))
+    setSelectedHomeProduct(null)
+  }
+
+  const handleAddHomeBundleToCart = (productIds: string[]) => {
+    productIds.forEach((productId) => {
+      const numericId = Number(productId)
+
+      if (!Number.isNaN(numericId)) {
+        handleAddHomeProductToCart(numericId)
+      }
+    })
+  }
+
   return (
     <div className="storefront">
       <TopBar content={storefrontData.topBar} />
@@ -293,7 +427,7 @@ function App() {
         content={storefrontData.header}
         currentView={currentView === 'catalog' ? 'catalog' : 'home'}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
         favoriteCount={favorites.length}
         cartCount={totals.items}
       />
@@ -304,11 +438,41 @@ function App() {
         onSelectItem={handleSelectCategory}
       />
 
-      {currentView === 'checkout' ? (
+      {currentView === 'checkout-success' ? (
+        <CheckoutSuccessPage
+          items={cartPageItems}
+          data={
+            checkoutSuccessData ?? {
+              orderNumber: 'SM-' + String(Date.now()).slice(-6),
+              payableAmount: Math.max(
+                0,
+                cartPageTotals.price - (cartPageTotals.items >= 3 ? 450 : 0),
+              ),
+              paymentMethodLabel: 'Картой онлайн',
+              autoRedirectText: 'Обычно перенаправление занимает несколько секунд',
+            }
+          }
+          onBackToCatalog={() => {
+            window.location.hash = '#catalog'
+          }}
+        />
+      ) : currentView === 'checkout' ? (
         <CheckoutPage
           items={cartPageItems}
           onBackToCart={() => {
             window.location.hash = '#cart'
+          }}
+          onSubmitSuccess={(formState) => {
+            setCheckoutSuccessData({
+              orderNumber: 'SM-' + String(Date.now()).slice(-6),
+              payableAmount: Math.max(
+                0,
+                cartPageTotals.price - (cartPageTotals.items >= 3 ? 450 : 0),
+              ),
+              paymentMethodLabel: getCheckoutPaymentLabel(formState.paymentType),
+              autoRedirectText: 'Обычно перенаправление занимает несколько секунд',
+            })
+            window.location.hash = '#checkout-success'
           }}
         />
       ) : currentView === 'cart' ? (
@@ -342,16 +506,20 @@ function App() {
             quickBenefits={storefrontData.hero.quickBenefits}
             trustPoints={storefrontData.hero.trustPoints}
           />
-          <CategoriesSection categories={storefrontData.categories} />
+          <CategoriesSection
+            categories={storefrontData.categories}
+            onSelectCategory={handleSelectHomeCategory}
+          />
           <ProductsSection
             title="Популярные товары"
             description="Выборка по самым востребованным позициям для штукатурных работ, фасадных задач и механизированной подачи."
-            products={filteredProducts}
+            products={storefrontData.popularProducts.slice(0, 4)}
             favorites={favorites}
             cart={homeCart}
             onToggleFavorite={handleToggleFavorite}
             onAddToCart={handleAddHomeProductToCart}
             onRemoveFromCart={handleRemoveHomeProductFromCart}
+            onSelectProduct={setSelectedHomeProduct}
           />
           <AudienceSection items={storefrontData.audiences} />
           <BenefitsSection items={storefrontData.benefits} />
@@ -361,7 +529,21 @@ function App() {
         </main>
       )}
 
-      {totals.items > 0 && currentView !== 'cart' && currentView !== 'checkout' ? (
+      {selectedHomeProductData && currentView === 'home' ? (
+        <ProductModal
+          product={selectedHomeProductData}
+          quantityInCart={homeCart[Number(selectedHomeProductData.id)] ?? 0}
+          onClose={() => setSelectedHomeProduct(null)}
+          onAddToCart={handleAddHomeModalProductToCart}
+          onToggleFavorite={(productId) => handleToggleFavorite(Number(productId))}
+          onAddBundleToCart={handleAddHomeBundleToCart}
+        />
+      ) : null}
+
+      {totals.items > 0 &&
+      currentView !== 'cart' &&
+      currentView !== 'checkout' &&
+      currentView !== 'checkout-success' ? (
         <FloatingCartSummary
           itemCount={totals.items}
           totalPrice={totals.price}

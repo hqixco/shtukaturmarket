@@ -105,7 +105,8 @@ function getCatalogTitle(selectedFilters: Record<string, string[]>) {
   const toolType = toolTypes[0]
   const brands = selectedFilters.brand ?? []
   const brand = brands[0]
-  const availability = selectedFilters.availability?.[0]
+  const availabilityValues = selectedFilters.availability ?? []
+  const availability = availabilityValues[0]
   const purposes = selectedFilters.purpose ?? []
   const purpose = purposes[0]
   const hasSelectedParams = Boolean(toolType || brand || availability || purpose)
@@ -113,8 +114,8 @@ function getCatalogTitle(selectedFilters: Record<string, string[]>) {
   const brandPrefix = brands.length > 1 ? 'брендов' : 'бренда'
   const purposesTitle = joinTitleParts(purposes.map((value) => getPurposeTitle(value)))
 
-  if (!toolType && !brand && availability) {
-    return `Товары ${availability.toLowerCase()}`
+  if (!toolType && !brand && availabilityValues.length > 0) {
+    return `Товары ${joinTitleParts(availabilityValues.map((value) => value.toLowerCase()))}`
   }
 
   if (!toolType && brands.length > 0 && !availability && purposes.length === 0) {
@@ -143,8 +144,8 @@ function getCatalogTitle(selectedFilters: Record<string, string[]>) {
     parts.push(purposesTitle)
   }
 
-  if (availability) {
-    parts.push(availability.toLowerCase())
+  if (availabilityValues.length > 0) {
+    parts.push(joinTitleParts(availabilityValues.map((value) => value.toLowerCase())))
   }
 
   return toTitleCase(parts.join(' '))
@@ -276,6 +277,7 @@ export function CatalogPage({
 
   const handleAddModalProductToCart = (productId: string, quantity: number) => {
     Array.from({ length: quantity }).forEach(() => onAddToCart(Number(productId)))
+    setSelectedProduct(null)
   }
 
   const handleAddBundleToCart = (productIds: string[]) => {

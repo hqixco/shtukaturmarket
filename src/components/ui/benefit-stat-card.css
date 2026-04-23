@@ -26,20 +26,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
   color: #ff6a00;
 }
 
 .benefit-stat-card__icon svg {
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.benefit-stat-card__icon img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
 }
 
 .benefit-stat-card__content {

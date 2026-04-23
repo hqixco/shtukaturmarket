@@ -11,6 +11,7 @@ type ProductsSectionProps = {
   onToggleFavorite: (productId: number) => void
   onAddToCart: (productId: number) => void
   onRemoveFromCart: (productId: number) => void
+  onSelectProduct?: (product: ProductItem) => void
 }
 
 export function ProductsSection({
@@ -22,6 +23,7 @@ export function ProductsSection({
   onToggleFavorite,
   onAddToCart,
   onRemoveFromCart,
+  onSelectProduct,
 }: ProductsSectionProps) {
   return (
     <section className="products-section" id="products">
@@ -44,6 +46,7 @@ export function ProductsSection({
               onToggleFavorite={onToggleFavorite}
               onAddToCart={onAddToCart}
               onRemoveFromCart={onRemoveFromCart}
+              onSelect={onSelectProduct}
             />
           ))}
         </div>

@@ -8,24 +8,28 @@ type CheckoutPaymentSectionProps = {
 const paymentOptions: Array<{
   value: CheckoutPaymentType
   icon: string
+  iconSrc?: string
   title: string
   subtitle: string
 }> = [
   {
     value: 'card',
     icon: '◆',
+    iconSrc: '/credit-card (1).svg',
     title: 'Картой онлайн',
     subtitle: 'Оплата после подтверждения',
   },
   {
     value: 'cash',
     icon: '₽',
+    iconSrc: '/wallet-money (1).svg',
     title: 'Наличными или картой при получении',
     subtitle: 'Курьеру или на пункте выдачи',
   },
   {
     value: 'invoice',
     icon: '№',
+    iconSrc: '/digital-payment (1).svg',
     title: 'Безналичный расчёт',
     subtitle: 'Счёт для организации',
   },
@@ -49,7 +53,7 @@ export function CheckoutPaymentSection({ value, onChange }: CheckoutPaymentSecti
             >
               <span className="checkout-radio-circle">{active ? <i /> : null}</span>
               <span className="checkout-radio-icon" aria-hidden="true">
-                {option.icon}
+                {option.iconSrc ? <img src={option.iconSrc} alt="" /> : option.icon}
               </span>
               <span className="checkout-radio-text">
                 <strong>{option.title}</strong>

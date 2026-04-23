@@ -20,3 +20,18 @@ export type CheckoutFormState = {
   needManagerCall: boolean
   acceptPrivacy: boolean
 }
+
+export type CheckoutSuccessData = {
+  orderNumber: string
+  payableAmount: number
+  paymentMethodLabel: string
+  autoRedirectText: string
+}
+
+export type CheckoutSummaryItem = {
+  id: string
+  title: string
+  image: string
+  quantity: number
+  totalPrice: number
+}

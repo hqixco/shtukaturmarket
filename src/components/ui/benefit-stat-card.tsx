@@ -7,32 +7,19 @@ type BenefitStatCardProps = {
 
 function BenefitIcon({ icon }: { icon: string }) {
   if (icon === 'clients') {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 5a3.25 3.25 0 1 1 0 6.5A3.25 3.25 0 0 1 12 5Z" />
-        <path d="M6.75 19a5.25 5.25 0 0 1 10.5 0" />
-        <path d="M5 10.5h2.25M16.75 10.5H19M12 2.75V5" />
-      </svg>
-    )
+    return <img src="/hr-group (1).svg" alt="" aria-hidden="true" />
   }
 
   if (icon === 'year') {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7 4.75v3.5M17 4.75v3.5M5.75 8.25h12.5" />
-        <path d="M6.75 6.25h10.5A1.5 1.5 0 0 1 18.75 7.75v9.5a1.5 1.5 0 0 1-1.5 1.5H6.75a1.5 1.5 0 0 1-1.5-1.5v-9.5a1.5 1.5 0 0 1 1.5-1.5Z" />
-        <path d="M9 12h3v3H9z" />
-      </svg>
-    )
+    return <img src="/rectangle-pro (1).svg" alt="" aria-hidden="true" />
   }
 
   if (icon === 'delivery') {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3.75 7.25h10.5v7.5H3.75zM14.25 9.25h3.5l2.5 3v2.5h-6" />
-        <path d="M7.25 18.25a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM17.25 18.25a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" />
-      </svg>
-    )
+    return <img src="/truck-arrow-right (1).svg" alt="" aria-hidden="true" />
+  }
+
+  if (icon === 'brands') {
+    return <img src="/box-circle-check (1).svg" alt="" aria-hidden="true" />
   }
 
   return (
@@ -50,7 +37,7 @@ function renderTitle(item: AudienceBenefitItem) {
 
   return (
     <h3 className="benefit-stat-card__title">
-      500+
+      Более 500
       <span className="benefit-stat-card__title-subline">клиентов</span>
     </h3>
   )

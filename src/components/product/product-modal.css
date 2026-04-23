@@ -154,7 +154,7 @@
 .product-buy h1 {
   margin: 0;
   color: #1f1f1f;
-  font-size: 44px;
+  font-size: 25px;
   line-height: 1.05;
   font-weight: 700;
 }
@@ -200,7 +200,7 @@
 
 .product-buy__price strong {
   color: #1b1b1b;
-  font-size: 58px;
+  font-size: 25px;
   line-height: 0.95;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -355,6 +355,31 @@
   font-weight: 700;
 }
 
+.one-click-mini__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #a4a4a4;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.one-click-mini__close:hover {
+  color: #777777;
+}
+
 .one-click-mini p,
 .one-click-mini small {
   color: #999999;
@@ -388,6 +413,32 @@
   font-weight: 700;
 }
 
+.one-click-mini .one-click-mini__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #a4a4a4;
+  font-size: 26px;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.one-click-mini .one-click-mini__close:hover {
+  color: #777777;
+}
+
 .one-click-mini small {
   display: block;
   margin-top: 8px;
@@ -405,12 +456,13 @@
 
 .product-details__tabs {
   display: flex;
+  gap: 0;
   border-bottom: 1px solid #ececec;
 }
 
 .product-details__tabs button {
   height: 54px;
-  padding: 0 24px;
+  padding: 0;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -428,8 +480,8 @@
 .product-details__tabs button.is-active::after {
   content: '';
   position: absolute;
-  left: 24px;
-  right: 24px;
+  left: 0;
+  right: 0;
   bottom: 0;
   height: 3px;
   border-radius: 999px;
@@ -438,9 +490,6 @@
 
 .product-details__body {
   padding: 22px 24px 24px;
-  display: grid;
-  grid-template-columns: 1.2fr 0.9fr;
-  gap: 24px;
 }
 
 .product-details__body p,
@@ -691,14 +740,6 @@
 
   .product-gallery__main {
     height: 320px;
-  }
-
-  .product-buy h1 {
-    font-size: 30px;
-  }
-
-  .product-buy__price strong {
-    font-size: 40px;
   }
 
   .product-buy__service,

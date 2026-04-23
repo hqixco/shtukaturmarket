@@ -295,6 +295,19 @@
   width: 100%;
   border-radius: 999px;
   cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.cart-summary__primary:hover,
+.cart-summary__secondary:hover,
+.one-click-card button:hover,
+.cart-upsell__top button:hover,
+.cart-upsell__card button:hover,
+.cart-items-card__footer button:hover {
+  transform: translateY(-1px);
 }
 
 .cart-summary__primary {
@@ -304,6 +317,7 @@
   color: #ffffff;
   font-size: 18px;
   font-weight: 700;
+  box-shadow: 0 18px 28px rgba(208, 108, 22, 0.22);
 }
 
 .cart-summary__info {
@@ -339,6 +353,11 @@
   color: #ff7c2c;
   font-size: 16px;
   font-weight: 600;
+}
+
+.cart-summary__secondary:hover {
+  background: #ffffff;
+  box-shadow: 0 12px 22px rgba(208, 108, 22, 0.1);
 }
 
 .one-click-card {
@@ -383,13 +402,22 @@
   z-index: 1;
   width: 32px;
   height: 32px;
+  padding: 0;
   border: none;
   border-radius: 999px;
-  background: transparent;
+  background: #ffffff;
   color: #a4a4a4;
   font-size: 26px;
   line-height: 1;
   cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.one-click-modal__close:hover {
+  color: #777777;
 }
 
 .one-click-card h3 {
@@ -418,6 +446,10 @@
   color: #333333;
 }
 
+.one-click-modal .one-click-card input[type='tel'] {
+  border-radius: 999px;
+}
+
 .one-click-card button {
   margin-top: 10px;
   height: 46px;
@@ -426,6 +458,7 @@
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
+  box-shadow: 0 14px 22px rgba(208, 108, 22, 0.18);
 }
 
 .cart-summary__benefits {
@@ -483,6 +516,16 @@
   color: #ff7c2c;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.cart-upsell__top button:hover,
+.cart-upsell__card button:hover {
+  background: #ffffff;
+  box-shadow: 0 12px 22px rgba(208, 108, 22, 0.1);
 }
 
 .cart-upsell__top button {

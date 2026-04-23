@@ -8,12 +8,14 @@ type CheckoutDeliverySectionProps = {
 function RadioCard({
   active,
   icon,
+  iconSrc,
   title,
   subtitle,
   onClick,
 }: {
   active: boolean
-  icon: string
+  icon?: string
+  iconSrc?: string
   title: string
   subtitle: string
   onClick: () => void
@@ -26,7 +28,7 @@ function RadioCard({
     >
       <span className="checkout-radio-circle">{active ? <i /> : null}</span>
       <span className="checkout-radio-icon" aria-hidden="true">
-        {icon}
+        {iconSrc ? <img src={iconSrc} alt="" /> : icon}
       </span>
       <span className="checkout-radio-text">
         <strong>{title}</strong>
@@ -48,14 +50,14 @@ export function CheckoutDeliverySection({ value, onChange }: CheckoutDeliverySec
       <div className="checkout-radio-row">
         <RadioCard
           active={value.deliveryType === 'delivery'}
-          icon="→"
+          iconSrc="/shipping-timed (1).svg"
           title="Доставка по Москве и МО"
           subtitle="Курьер согласует время заранее"
           onClick={() => setDeliveryType('delivery')}
         />
         <RadioCard
           active={value.deliveryType === 'pickup'}
-          icon="⌂"
+          iconSrc="/supplier-alt (1) (1).svg"
           title="Самовывоз"
           subtitle="Заберите заказ со склада"
           onClick={() => setDeliveryType('pickup')}

@@ -13,7 +13,7 @@
 .checkout-page__title {
   margin: 0 0 18px;
   color: #1b1b1b;
-  font-size: 44px;
+  font-size: 25px;
   font-weight: 700;
   line-height: 1.1;
 }
@@ -85,7 +85,6 @@
 .checkout-field textarea {
   width: 100%;
   border: 1px solid #ececec;
-  border-radius: 12px;
   background: #fafafa;
   color: #333333;
   font-size: 15px;
@@ -95,11 +94,13 @@
 
 .checkout-field input {
   height: 46px;
+  border-radius: 999px;
   padding: 0 14px;
 }
 
 .checkout-field textarea {
   min-height: 84px;
+  border-radius: 18px;
   padding: 12px 14px;
   resize: vertical;
 }
@@ -136,6 +137,12 @@
   transition: 0.2s ease;
 }
 
+.checkout-radio-card:hover {
+  transform: translateY(-1px);
+  border-color: #ffb07b;
+  box-shadow: 0 12px 22px rgba(208, 108, 22, 0.08);
+}
+
 .checkout-radio-card.is-active {
   border-color: #ff9d61;
   box-shadow: inset 0 0 0 1px #ff9d61;
@@ -169,6 +176,12 @@
   font-size: 20px;
   line-height: 1;
   flex-shrink: 0;
+}
+
+.checkout-radio-icon img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
 
 .checkout-radio-text {
@@ -392,6 +405,15 @@
   width: 100%;
   border-radius: 999px;
   cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.checkout-summary__primary:hover,
+.checkout-summary__secondary:hover {
+  transform: translateY(-1px);
 }
 
 .checkout-summary__primary {
@@ -401,6 +423,7 @@
   color: #ffffff;
   font-size: 18px;
   font-weight: 700;
+  box-shadow: 0 18px 28px rgba(208, 108, 22, 0.22);
 }
 
 .checkout-summary__secondary {
@@ -411,6 +434,11 @@
   color: #ff7c2c;
   font-size: 16px;
   font-weight: 600;
+}
+
+.checkout-summary__secondary:hover {
+  background: #fffaf6;
+  box-shadow: 0 12px 22px rgba(208, 108, 22, 0.1);
 }
 
 .checkout-summary__note {
@@ -484,7 +512,7 @@
   }
 
   .checkout-page__title {
-    font-size: 34px;
+    font-size: 25px;
   }
 
   .checkout-form-grid,
@@ -520,4 +548,12 @@
   .checkout-checkbox-row {
     align-items: flex-start;
   }
+}
+
+.checkout-page .checkout-field input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+  border-radius: 999px !important;
+}
+
+.checkout-page .checkout-field textarea {
+  border-radius: 18px !important;
 }

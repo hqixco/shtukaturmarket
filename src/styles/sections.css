@@ -192,6 +192,7 @@
 .hero-actions .button {
   min-height: 70px;
   padding-inline: 50px;
+  border-radius: 999px;
   font-size: 18px;
 }
 

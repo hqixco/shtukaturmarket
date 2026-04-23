@@ -13,6 +13,10 @@
     border-color 160ms ease;
 }
 
+.product-card[role='button'] {
+  cursor: pointer;
+}
+
 .product-card:hover {
   transform: translateY(-3px);
   border-color: #e7e7e7;

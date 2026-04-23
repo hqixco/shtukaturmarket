@@ -14,6 +14,7 @@ type ProductCardProps = {
   onToggleFavorite: (productId: number) => void
   onAddToCart: (productId: number) => void
   onRemoveFromCart: (productId: number) => void
+  onSelect?: (item: ProductItem) => void
 }
 
 function formatPrice(price: number) {
@@ -60,6 +61,7 @@ export function ProductCard({
   onToggleFavorite,
   onAddToCart,
   onRemoveFromCart,
+  onSelect,
 }: ProductCardProps) {
   const badgeClassName = getBadgeClassName(item.badge)
   const stockClassName = item.inStock
@@ -67,13 +69,31 @@ export function ProductCard({
     : 'product-card__stock product-card__stock--out'
 
   return (
-    <article className="product-card">
+    <article
+      className="product-card"
+      onClick={() => onSelect?.(item)}
+      role={onSelect ? 'button' : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      onKeyDown={(event) => {
+        if (!onSelect) {
+          return
+        }
+
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onSelect(item)
+        }
+      }}
+    >
       <div className="product-card__top">
         {badgeClassName ? <span className={badgeClassName}>{item.badge}</span> : <span />}
         <button
           type="button"
           className={isFavorite ? 'product-card__favorite is-active' : 'product-card__favorite'}
-          onClick={() => onToggleFavorite(item.id)}
+          onClick={(event) => {
+            event.stopPropagation()
+            onToggleFavorite(item.id)
+          }}
           aria-label={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -106,7 +126,10 @@ export function ProductCard({
           <button
             type="button"
             className="product-card__quantity-button"
-            onClick={() => onRemoveFromCart(item.id)}
+            onClick={(event) => {
+              event.stopPropagation()
+              onRemoveFromCart(item.id)
+            }}
             aria-label="Уменьшить количество"
           >
             −
@@ -115,7 +138,10 @@ export function ProductCard({
           <button
             type="button"
             className="product-card__quantity-button"
-            onClick={() => onAddToCart(item.id)}
+            onClick={(event) => {
+              event.stopPropagation()
+              onAddToCart(item.id)
+            }}
             aria-label="Увеличить количество"
           >
             +
@@ -125,7 +151,10 @@ export function ProductCard({
         <button
         type="button"
         className="product-card__button"
-        onClick={() => onAddToCart(item.id)}
+        onClick={(event) => {
+          event.stopPropagation()
+          onAddToCart(item.id)
+        }}
       >
         В корзину
         </button>
