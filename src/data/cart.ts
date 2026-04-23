@@ -38,21 +38,25 @@ export const cartUpsellItems: UpsellItem[] = [
 export const cartBenefits = [
   {
     icon: '✓',
+    iconSrc: '/safe-browsing (1).svg',
     title: 'Оригинальная продукция',
     description: 'Работаем с проверенными поставщиками и профильными брендами.',
   },
   {
     icon: '↗',
+    iconSrc: '/shipping-timed (1).svg',
     title: 'Быстрая доставка',
     description: 'Привезём заказ по Москве и области в удобное время.',
   },
   {
     icon: '?',
+    iconSrc: '/user-headset (1).svg',
     title: 'Помощь с подбором',
     description: 'Подскажем совместимые инструменты и расходники под задачу.',
   },
   {
     icon: '№',
+    iconSrc: '/users-alt (1).svg',
     title: 'Поставки для бригад',
     description: 'Комплектуем объекты и регулярные закупки для мастеров.',
   },

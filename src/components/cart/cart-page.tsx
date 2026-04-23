@@ -2,7 +2,6 @@ import { cartBenefits, cartSummaryBenefits, cartUpsellItems } from '../../data/c
 import type { CartItem, UpsellItem } from '../../types/cart'
 import { CartBenefitsStrip } from './cart-benefits-strip'
 import { CartItemsTable } from './cart-items-table'
-import { CartStatusToast } from './cart-status-toast'
 import { CartSummarySidebar } from './cart-summary-sidebar'
 import { CartUpsellSection } from './cart-upsell-section'
 import './cart-page.css'
@@ -13,6 +12,7 @@ type CartPageProps = {
   onDecrease: (itemId: string) => void
   onRemove: (itemId: string) => void
   onContinueShopping: () => void
+  onCheckout: () => void
   onAddUpsell: (item: UpsellItem) => void
   onAddAllUpsells: (items: UpsellItem[]) => void
 }
@@ -23,6 +23,7 @@ export function CartPage({
   onDecrease,
   onRemove,
   onContinueShopping,
+  onCheckout,
   onAddUpsell,
   onAddAllUpsells,
 }: CartPageProps) {
@@ -62,12 +63,14 @@ export function CartPage({
               onAddAll={onAddAllUpsells}
             />
 
-            <CartStatusToast title="Правило алюминиевое 2,5 м" />
-
             <CartBenefitsStrip items={cartBenefits} />
           </div>
 
-          <CartSummarySidebar summary={summary} benefits={cartSummaryBenefits} />
+          <CartSummarySidebar
+            summary={summary}
+            benefits={cartSummaryBenefits}
+            onCheckout={onCheckout}
+          />
         </div>
       </div>
     </main>

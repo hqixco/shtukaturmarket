@@ -12,6 +12,7 @@ import { TopBar } from './components/layout/top-bar'
 import { FloatingCartSummary } from './components/catalog/floating-cart-summary'
 import type { CartWidgetItem } from './components/catalog/floating-cart-summary'
 import { CartPage } from './components/cart/cart-page'
+import { CheckoutPage } from './components/checkout/checkout-page'
 import { CatalogPage } from './components/pages/catalog-page'
 import { AudienceSection } from './components/sections/audience-section'
 import { BenefitsSection } from './components/sections/benefits-section'
@@ -30,9 +31,11 @@ function App() {
   const [cart, setCart] = useState<Record<number, number>>({})
   const [homeCart, setHomeCart] = useState<Record<number, number>>({})
   const [favorites, setFavorites] = useState<number[]>([1, 4, 7])
-  const [currentView, setCurrentView] = useState<'home' | 'catalog' | 'cart'>(
+  const [currentView, setCurrentView] = useState<'home' | 'catalog' | 'cart' | 'checkout'>(
     window.location.hash.startsWith('#catalog')
       ? 'catalog'
+      : window.location.hash.startsWith('#checkout')
+        ? 'checkout'
       : window.location.hash.startsWith('#cart')
         ? 'cart'
         : 'home',
@@ -45,6 +48,11 @@ function App() {
     const syncViewWithHash = () => {
       if (window.location.hash.startsWith('#catalog')) {
         setCurrentView('catalog')
+        return
+      }
+
+      if (window.location.hash.startsWith('#checkout')) {
+        setCurrentView('checkout')
         return
       }
 
@@ -296,7 +304,14 @@ function App() {
         onSelectItem={handleSelectCategory}
       />
 
-      {currentView === 'cart' ? (
+      {currentView === 'checkout' ? (
+        <CheckoutPage
+          items={cartPageItems}
+          onBackToCart={() => {
+            window.location.hash = '#cart'
+          }}
+        />
+      ) : currentView === 'cart' ? (
         <CartPage
           items={cartPageItems}
           onIncrease={handleIncreaseCartPageItem}
@@ -304,6 +319,9 @@ function App() {
           onRemove={handleRemoveCartPageItem}
           onContinueShopping={() => {
             window.location.hash = '#catalog'
+          }}
+          onCheckout={() => {
+            window.location.hash = '#checkout'
           }}
           onAddUpsell={handleAddUpsellToCart}
           onAddAllUpsells={handleAddAllUpsellsToCart}
@@ -343,11 +361,13 @@ function App() {
         </main>
       )}
 
-      {totals.items > 0 && currentView !== 'cart' ? (
+      {totals.items > 0 && currentView !== 'cart' && currentView !== 'checkout' ? (
         <FloatingCartSummary
           itemCount={totals.items}
           totalPrice={totals.price}
           items={cartWidgetItems}
+          onIncreaseItem={handleIncreaseCartPageItem}
+          onDecreaseItem={handleDecreaseCartPageItem}
           onOpenCartPage={() => {
             window.location.hash = '#cart'
           }}

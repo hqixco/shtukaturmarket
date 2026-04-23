@@ -1,16 +1,20 @@
+import { useState } from 'react'
 import type { CartSummary } from '../../types/cart'
 import { OneClickCard } from './one-click-card'
 
 type CartSummarySidebarProps = {
   summary: CartSummary
   benefits: string[]
+  onCheckout: () => void
 }
 
 function formatPrice(value: number) {
   return `${value.toLocaleString('ru-RU')} ₽`
 }
 
-export function CartSummarySidebar({ summary, benefits }: CartSummarySidebarProps) {
+export function CartSummarySidebar({ summary, benefits, onCheckout }: CartSummarySidebarProps) {
+  const [isOneClickOpen, setIsOneClickOpen] = useState(false)
+
   return (
     <aside className="cart-summary" aria-label="Ваш заказ">
       <h2>Ваш заказ</h2>
@@ -35,20 +39,46 @@ export function CartSummarySidebar({ summary, benefits }: CartSummarySidebarProp
         <strong>{formatPrice(summary.totalPrice)}</strong>
       </div>
 
-      <button type="button" className="cart-summary__primary">
+      <button type="button" className="cart-summary__primary" onClick={onCheckout}>
         Оформить заказ
       </button>
 
       <div className="cart-summary__info">
-        <span aria-hidden="true">!</span>
+        <span aria-hidden="true">
+          <img src="/user-headset (1).svg" alt="" />
+        </span>
         После отправки заказа менеджер уточнит доставку и наличие.
       </div>
 
-      <button type="button" className="cart-summary__secondary">
+      <button
+        type="button"
+        className="cart-summary__secondary"
+        onClick={() => setIsOneClickOpen(true)}
+      >
         Купить в 1 клик
       </button>
 
-      <OneClickCard />
+      {isOneClickOpen ? (
+        <div className="one-click-modal" role="presentation" onClick={() => setIsOneClickOpen(false)}>
+          <div
+            className="one-click-modal__dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Купить в 1 клик"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="one-click-modal__close"
+              onClick={() => setIsOneClickOpen(false)}
+              aria-label="Закрыть"
+            >
+              ×
+            </button>
+            <OneClickCard />
+          </div>
+        </div>
+      ) : null}
 
       <div className="cart-summary__benefits">
         {benefits.map((benefit) => (

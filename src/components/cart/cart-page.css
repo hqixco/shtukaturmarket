@@ -285,7 +285,7 @@
 
 .cart-summary__total strong {
   color: #1c1c1c;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
 }
 
@@ -316,6 +316,21 @@
   line-height: 1.35;
 }
 
+.cart-summary__info span {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-summary__info img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
 .cart-summary__secondary {
   margin-top: 14px;
   height: 48px;
@@ -332,6 +347,49 @@
   border-radius: 16px;
   padding: 16px 16px 14px;
   background: #ffffff;
+}
+
+.one-click-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  padding: 20px;
+  background: rgba(24, 27, 33, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.one-click-modal__dialog {
+  position: relative;
+  width: min(390px, 100%);
+}
+
+.one-click-modal__dialog .one-click-card {
+  margin-top: 0;
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+}
+
+.one-click-modal__dialog .one-click-card h3 {
+  font-size: 25px;
+}
+
+.one-click-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #a4a4a4;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .one-click-card h3 {
@@ -525,6 +583,12 @@
   font-size: 34px;
   line-height: 1;
   flex-shrink: 0;
+}
+
+.cart-benefits__icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
 }
 
 .cart-benefits h2 {

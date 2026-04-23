@@ -1,5 +1,6 @@
 type CartBenefit = {
   icon: string
+  iconSrc?: string
   title: string
   description: string
 }
@@ -14,7 +15,7 @@ export function CartBenefitsStrip({ items }: CartBenefitsStripProps) {
       {items.map((item) => (
         <div className="cart-benefits__item" key={item.title}>
           <span className="cart-benefits__icon" aria-hidden="true">
-            {item.icon}
+            {item.iconSrc ? <img src={item.iconSrc} alt="" /> : item.icon}
           </span>
           <div>
             <h2>{item.title}</h2>

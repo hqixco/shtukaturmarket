@@ -13,6 +13,8 @@ type FloatingCartSummaryProps = {
   itemCount: number
   totalPrice: number
   items: CartWidgetItem[]
+  onIncreaseItem: (itemId: string) => void
+  onDecreaseItem: (itemId: string) => void
   onOpenCartPage?: () => void
 }
 
@@ -36,6 +38,8 @@ export function FloatingCartSummary({
   itemCount,
   totalPrice,
   items,
+  onIncreaseItem,
+  onDecreaseItem,
   onOpenCartPage,
 }: FloatingCartSummaryProps) {
   const [isExpanded, setIsExpanded] = useState(false)
@@ -87,7 +91,23 @@ export function FloatingCartSummary({
                     <div className="floating-cart__item-price">{formatPrice(item.price)}</div>
                   </div>
 
-                  <div className="floating-cart__item-qty">× {item.quantity}</div>
+                  <div className="floating-cart__item-quantity" aria-label="Quantity">
+                    <button
+                      type="button"
+                      onClick={() => onDecreaseItem(item.id)}
+                      aria-label="Decrease quantity"
+                    >
+                      -
+                    </button>
+                    <span>{item.quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => onIncreaseItem(item.id)}
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
 
                   {index !== items.length - 1 ? (
                     <div className="floating-cart__item-divider" />
@@ -107,13 +127,6 @@ export function FloatingCartSummary({
             Перейти в корзину
           </button>
 
-          <button
-            type="button"
-            className="floating-cart__continue"
-            onClick={() => setIsExpanded(false)}
-          >
-            Продолжить покупки
-          </button>
         </div>
       </div>
     )
