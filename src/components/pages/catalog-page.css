@@ -1,0 +1,11 @@
+.catalog-page {
+  padding-top: 22px;
+  padding-bottom: 32px;
+  background: #f7f7f7;
+}
+
+.catalog-page__container {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 24px;
+}

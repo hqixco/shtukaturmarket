@@ -178,3 +178,35 @@
 .product-card__button:active {
   background: #dd5c00;
 }
+
+.product-card__quantity-control {
+  width: 100%;
+  height: 46px;
+  margin-top: auto;
+  border: 1px solid #ff6a00;
+  border-radius: 999px;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.product-card__quantity-button {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #ff6a00;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-card__quantity-value {
+  color: #ff6a00;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}

@@ -1,0 +1,25 @@
+.catalog-tabs {
+  margin-bottom: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.catalog-tabs__tab {
+  min-width: 92px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid #e8e8e8;
+  background: #ffffff;
+  color: #3a3a3a;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.catalog-tabs__tab.is-active {
+  background: #ff6a00;
+  border-color: #ff6a00;
+  color: #ffffff;
+}

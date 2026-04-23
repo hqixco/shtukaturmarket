@@ -1,0 +1,37 @@
+.catalog-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.catalog-pagination__item,
+.catalog-pagination__ellipsis {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  color: #555;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.catalog-pagination__item {
+  cursor: pointer;
+}
+
+.catalog-pagination__item.is-active {
+  border-color: #ff6a00;
+  color: #ff6a00;
+  background: #fffaf6;
+}
+
+.catalog-pagination__ellipsis {
+  border-color: transparent;
+  background: transparent;
+}

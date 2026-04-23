@@ -1,0 +1,32 @@
+.filter-section-card {
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+}
+
+.filter-section-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.filter-section-card__header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2a2a2a;
+}
+
+.filter-section-card__header button {
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: #ff6a00;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}

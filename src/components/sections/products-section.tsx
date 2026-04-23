@@ -7,8 +7,10 @@ type ProductsSectionProps = {
   description: string
   products: ProductItem[]
   favorites: number[]
+  cart: Record<number, number>
   onToggleFavorite: (productId: number) => void
   onAddToCart: (productId: number) => void
+  onRemoveFromCart: (productId: number) => void
 }
 
 export function ProductsSection({
@@ -16,15 +18,17 @@ export function ProductsSection({
   description: _description,
   products,
   favorites,
+  cart,
   onToggleFavorite,
   onAddToCart,
+  onRemoveFromCart,
 }: ProductsSectionProps) {
   return (
     <section className="products-section" id="products">
       <div className="container">
         <div className="products-section__header">
           <h2 className="products-section__title">Популярные товары</h2>
-          <a className="products-section__link" href="#products">
+          <a className="products-section__link" href="#catalog">
             Смотреть все
             <span aria-hidden="true">→</span>
           </a>
@@ -36,8 +40,10 @@ export function ProductsSection({
               key={product.id}
               item={product}
               isFavorite={favorites.includes(product.id)}
+              quantity={cart[product.id] ?? 0}
               onToggleFavorite={onToggleFavorite}
               onAddToCart={onAddToCart}
+              onRemoveFromCart={onRemoveFromCart}
             />
           ))}
         </div>

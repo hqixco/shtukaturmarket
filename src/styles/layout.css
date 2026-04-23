@@ -264,6 +264,10 @@
   color: #111111;
 }
 
+.categoryNav__link--active {
+  color: #b65712;
+}
+
 .categoryNav__link--accent {
   color: #ff6a00;
 }

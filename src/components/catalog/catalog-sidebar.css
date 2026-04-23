@@ -1,0 +1,116 @@
+.catalog-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 16px;
+}
+
+.catalog-sidebar__price-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.catalog-sidebar__price-inputs input {
+  height: 40px;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  background: #fafafa;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #444;
+  width: 100%;
+}
+
+.catalog-sidebar__range {
+  position: relative;
+  margin-top: 14px;
+  height: 18px;
+}
+
+.catalog-sidebar__range-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.catalog-sidebar__range input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.catalog-sidebar__range input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff6a00;
+  border: none;
+  pointer-events: auto;
+}
+
+.catalog-sidebar__range input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff6a00;
+  border: none;
+  pointer-events: auto;
+}
+
+.catalog-sidebar__range-meta {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  color: #9a9a9a;
+  font-size: 14px;
+}
+
+.catalog-sidebar__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.catalog-sidebar__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.catalog-sidebar__option-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-sidebar__option-main span {
+  font-size: 15px;
+  color: #555;
+}
+
+.catalog-sidebar__count {
+  color: #9a9a9a;
+  font-size: 14px;
+}
+
+.catalog-sidebar__more {
+  margin-top: 10px;
+  color: #ff6a00;
+  font-size: 15px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0;
+  cursor: pointer;
+}

@@ -10,8 +10,10 @@ import './product-card.css'
 type ProductCardProps = {
   item: ProductItem
   isFavorite: boolean
+  quantity: number
   onToggleFavorite: (productId: number) => void
   onAddToCart: (productId: number) => void
+  onRemoveFromCart: (productId: number) => void
 }
 
 function formatPrice(price: number) {
@@ -34,7 +36,7 @@ function getBadgeClassName(badge?: ProductItem['badge']) {
   return 'product-card__badge product-card__badge--default'
 }
 
-function getProductImage(item: ProductItem) {
+export function getProductImage(item: ProductItem) {
   if (item.image) {
     return item.image
   }
@@ -54,8 +56,10 @@ function getProductImage(item: ProductItem) {
 export function ProductCard({
   item,
   isFavorite,
+  quantity,
   onToggleFavorite,
   onAddToCart,
+  onRemoveFromCart,
 }: ProductCardProps) {
   const badgeClassName = getBadgeClassName(item.badge)
   const stockClassName = item.inStock
@@ -97,13 +101,35 @@ export function ProductCard({
         <span>{item.availability}</span>
       </p>
 
-      <button
+      {quantity > 0 ? (
+        <div className="product-card__quantity-control" aria-label="Количество товара">
+          <button
+            type="button"
+            className="product-card__quantity-button"
+            onClick={() => onRemoveFromCart(item.id)}
+            aria-label="Уменьшить количество"
+          >
+            −
+          </button>
+          <span className="product-card__quantity-value">{quantity}</span>
+          <button
+            type="button"
+            className="product-card__quantity-button"
+            onClick={() => onAddToCart(item.id)}
+            aria-label="Увеличить количество"
+          >
+            +
+          </button>
+        </div>
+      ) : (
+        <button
         type="button"
         className="product-card__button"
         onClick={() => onAddToCart(item.id)}
       >
         В корзину
-      </button>
+        </button>
+      )}
     </article>
   )
 }

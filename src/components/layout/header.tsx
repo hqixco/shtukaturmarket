@@ -3,6 +3,7 @@ import type { StorefrontData } from '../../types/storefront'
 
 type HeaderProps = {
   content: StorefrontData['header']
+  currentView: 'home' | 'catalog'
   searchQuery: string
   onSearchChange: (value: string) => void
   favoriteCount: number
@@ -11,6 +12,7 @@ type HeaderProps = {
 
 export function Header({
   content,
+  currentView,
   searchQuery,
   onSearchChange,
   favoriteCount,
@@ -19,7 +21,11 @@ export function Header({
   return (
     <header className="main-header mainHeader">
       <div className="container main-header-inner mainHeader__inner">
-        <a className="brand-lockup logoBlock" href="#hero" aria-label={content.brand}>
+        <a
+          className="brand-lockup logoBlock"
+          href={currentView === 'catalog' ? '#' : '#hero'}
+          aria-label={content.brand}
+        >
           <img
             className="brand-logo-image logoBlock__image"
             src={logoImage}
@@ -44,7 +50,10 @@ export function Header({
         </label>
 
         <div className="header-actions headerActions">
-          <a className="header-action headerActions__item" href="#commerce">
+          <a
+            className="header-action headerActions__item"
+            href={currentView === 'catalog' ? '#catalog' : '#commerce'}
+          >
             <img
               className="headerActions__icon-image"
               src="/heart.svg"
@@ -56,7 +65,10 @@ export function Header({
               <small>{favoriteCount} товаров</small>
             </div>
           </a>
-          <a className="header-action headerActions__item" href="#commerce">
+          <a
+            className="header-action headerActions__item"
+            href={currentView === 'catalog' ? '#catalog' : '#commerce'}
+          >
             <img
               className="headerActions__icon-image"
               src="/shopping-cart.svg"

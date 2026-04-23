@@ -131,6 +131,7 @@ export type StorefrontData = {
   }
   categories: CategoryItem[]
   popularProducts: ProductItem[]
+  catalogProducts: ProductItem[]
   audiences: AudienceCardItem[]
   benefits: AudienceBenefitItem[]
   whyUs: WhyUsItem[]
